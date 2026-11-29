@@ -1,6 +1,13 @@
 ---
-{"dg-publish":true,"permalink":"/out/","dgPassFrontmatter":true,"dg-note-properties":{}}
+{"dg-publish":true,"dg-home":true,"permalink":"/out/","tags":["gardenEntry"],"dgPassFrontmatter":true,"dg-note-properties":{}}
 ---
+
+
+
+
+
+
+
 
 # dual-regev
 $$
@@ -51,4 +58,42 @@ z=c_0-x^Tc\\
 \text{Standard Model}
 \end{array}
 \end{array}
+$$
+
+
+
+## Compare with ElGamal
+$$
+\begin{array}{l|l}
+\color{blue}{\text{ElGamal}}&
+\color{blue}{\text{Dual-Regev}}\\
+\hline
+\mathsf{KeyGen}&\mathsf{KeyGen}\\
+x\gets\mathbb Z_p&
+A\gets\mathbb Z_q^{n\times m}\\
+u=g^x&
+x\gets D_{\mathbb Z^m,\sigma}\\
+pk=(g,u)&u=Ax\bmod q\\
+sk=x&pk=(A,u),\ sk=x\\
+\hline
+\mathsf{Enc}&\mathsf{Enc}\\
+s\gets\mathbb Z_p&s\gets\mathbb Z_q^n\\
+&e\gets\chi^m,\ e_0\gets\chi\\
+c=g^s&c=A^Ts+e\\
+c_0=u^s\cdot\mu&
+c_0=u^Ts+e_0+\lfloor q/2\rfloor\mu\\
+ct=(c,c_0)&ct=(c,c_0)\\
+\hline
+\mathsf{Dec}&\mathsf{Dec}\\
+\mu=c_0/c^x&
+\mu=\mathsf{Round}(c_0-x^Tc)
+\end{array}
+$$
+
+$$
+\boxed{
+\underbrace{(g^x)^s=(g^s)^x}_{\text{ElGamal}}
+\quad\longleftrightarrow\quad
+\underbrace{(Ax)^Ts=x^T(A^Ts)}_{\text{Dual-Regev}}
+}
 $$
